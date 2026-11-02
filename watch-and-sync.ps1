@@ -10,7 +10,7 @@ $folder = $PSScriptRoot
 $debounceSeconds = 5
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host " 🔄 Python-DSA Real-Time Auto-Sync Watcher Started" -ForegroundColor Green
+Write-Host " Python-DSA Real-Time Auto-Sync Watcher Started" -ForegroundColor Green
 Write-Host " Watching: $folder" -ForegroundColor Yellow
 Write-Host " Press [Ctrl+C] to stop watching." -ForegroundColor DarkGray
 Write-Host "==========================================================" -ForegroundColor Cyan
@@ -72,8 +72,9 @@ try {
             if ($filesList.Count -gt 3) { $summary += " and $( $filesList.Count - 3 ) more" }
             $commitMsg = "Auto-sync ($timestamp): $summary"
 
-            Write-Host "`n⚡ Detected change in: $summary" -ForegroundColor Cyan
-            Write-Host "📦 Staging and committing..." -ForegroundColor DarkGray
+            Write-Host ""
+            Write-Host "Detected change in: $summary" -ForegroundColor Cyan
+            Write-Host "Staging and committing..." -ForegroundColor DarkGray
             
             git add -A
             git diff --cached --quiet
@@ -81,15 +82,15 @@ try {
                 git commit -m "$commitMsg"
                 $branch = (git branch --show-current).Trim()
                 if (-not $branch) { $branch = "main" }
-                Write-Host "🚀 Pushing changes to origin/$branch..." -ForegroundColor Yellow
+                Write-Host "Pushing changes to origin/$branch..." -ForegroundColor Yellow
                 git push origin $branch
                 if ($LASTEXITCODE -eq 0) {
-                    Write-Host "✅ Synced successfully at $timestamp!`n" -ForegroundColor Green
+                    Write-Host "Synced successfully at $timestamp!" -ForegroundColor Green
                 } else {
-                    Write-Host "⚠️  Push failed. Check connection.`n" -ForegroundColor Red
+                    Write-Host "Push failed. Check connection." -ForegroundColor Red
                 }
             } else {
-                Write-Host "ℹ️  No net changes to commit.`n" -ForegroundColor DarkGray
+                Write-Host "No net changes to commit." -ForegroundColor DarkGray
             }
         }
     }
@@ -100,5 +101,6 @@ finally {
     Unregister-Event $deletedEvent.Id -ErrorAction SilentlyContinue
     Unregister-Event $renamedEvent.Id -ErrorAction SilentlyContinue
     $watcher.Dispose()
-    Write-Host "`n🛑 Auto-sync watcher stopped." -ForegroundColor Red
+    Write-Host ""
+    Write-Host "Auto-sync watcher stopped." -ForegroundColor Red
 }

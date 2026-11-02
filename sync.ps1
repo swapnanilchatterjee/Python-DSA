@@ -4,19 +4,20 @@ param (
 
 $ErrorActionPreference = "Stop"
 
-Write-Host "`n🚀 Python-DSA Git Sync Utility" -ForegroundColor Cyan
+Write-Host ""
+Write-Host "Python-DSA Git Sync Utility" -ForegroundColor Cyan
 Write-Host "==============================================" -ForegroundColor DarkGray
 
 # Check Git
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    Write-Host "❌ Git is not installed or not in PATH." -ForegroundColor Red
+    Write-Host "Git is not installed or not in PATH." -ForegroundColor Red
     exit 1
 }
 
 # Ensure inside repo
 $repoRoot = git rev-parse --show-toplevel 2>$null
 if (-not $repoRoot) {
-    Write-Host "❌ Not inside a git repository." -ForegroundColor Red
+    Write-Host "Not inside a git repository." -ForegroundColor Red
     exit 1
 }
 
@@ -32,7 +33,7 @@ git diff --cached --quiet
 $hasChanges = ($LASTEXITCODE -ne 0)
 
 if (-not $hasChanges) {
-    Write-Host "ℹ️  No changes detected. Working tree clean!" -ForegroundColor Yellow
+    Write-Host "No changes detected. Working tree clean!" -ForegroundColor Yellow
     exit 0
 }
 
@@ -43,15 +44,16 @@ if ([string]::IsNullOrWhiteSpace($Message)) {
     $Message = "Auto-sync ($timestamp): $changedFiles"
 }
 
-Write-Host "📝 Committing: $Message" -ForegroundColor Green
+Write-Host "Committing: $Message" -ForegroundColor Green
 git commit -m "$Message"
 
-Write-Host "📤 Pushing to origin/$branch..." -ForegroundColor Cyan
+Write-Host "Pushing to origin/$branch..." -ForegroundColor Cyan
 git push origin $branch
 
 if ($LASTEXITCODE -eq 0) {
-    Write-Host "✅ Synced successfully with GitHub repository!" -ForegroundColor Green
+    Write-Host "Synced successfully with GitHub repository!" -ForegroundColor Green
 } else {
-    Write-Host "❌ Failed to push changes." -ForegroundColor Red
+    Write-Host "Failed to push changes." -ForegroundColor Red
 }
-Write-Host "==============================================`n" -ForegroundColor DarkGray
+Write-Host "==============================================" -ForegroundColor DarkGray
+Write-Host ""
