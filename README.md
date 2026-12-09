@@ -1,7 +1,7 @@
 # 🧠 Python Data Structures & Algorithms (Placement Prep)
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![DSA](https://img.shields.io/badge/DSA-Dynamic%20Programming-orange?style=for-the-badge)](https://github.com/swapnanilchatterjee/Python-DSA)
+[![DSA](https://img.shields.io/badge/DSA-Arrays%20%26%20DP-orange?style=for-the-badge)](https://github.com/swapnanilchatterjee/Python-DSA)
 [![Status](https://img.shields.io/badge/Status-Active%20Prep-brightgreen?style=for-the-badge)](https://github.com/swapnanilchatterjee/Python-DSA)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
@@ -27,6 +27,9 @@ Each solution focuses on:
 | 7 | **Minimum Cost Path in Grid** | [`min_cost_path.py`](min_cost_path.py) | 2D Grid DP | $O(m \times n)$ | $O(n)$ | Classical Grid DP moving Right, Down, and Diagonal; space-reduced to single row. |
 | 8 | **Stickler Thief / House Robber** | [`Stickler_thief_max_sum_without_adjacent.py`](Stickler_thief_max_sum_without_adjacent.py) | 1D Dynamic Programming | $O(n)$ | $O(1)$ | [LeetCode #198](https://leetcode.com/problems/house-robber/) / GFG - Maximum loot without picking adjacent elements. |
 | 9 | **Tribonacci Sequence** | [`Tribonacci.py`](Tribonacci.py) | Sequence Generation | $O(n)$ | $O(1)$ | Generation of $n$ Tribonacci terms where $T_n = T_{n-1} + T_{n-2} + T_{n-3}$. |
+| 10 | **Product of Array Except Self** | [`Product_of_Array_Except_Self.py`](Product_of_Array_Except_Self.py) | Arrays / Product Counting | $O(n)$ | $O(1)$ aux | [LeetCode #238](https://leetcode.com/problems/product-of-array-except-self/) - Zero-count & total product approach. |
+| 11 | **Best Time to Buy and Sell Stock** | [`Stock_buy_sell.py`](Stock_buy_sell.py) | Arrays / Greedy | $O(n)$ | $O(1)$ | [LeetCode #121](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) - Single-pass min-price tracking for max profit. |
+| 12 | **Two Sum (Pair Check)** | [`Two_Sum.py`](Two_Sum.py) | Arrays / Hashing | $O(n)$ | $O(n)$ | [LeetCode #1](https://leetcode.com/problems/two-sum/) / GFG - HashSet complement lookup (`target - num`). |
 
 ---
 
@@ -76,6 +79,21 @@ Each solution focuses on:
 - **File**: [`Tribonacci.py`](Tribonacci.py)
 - **Problem**: Generate the first $n$ terms of Tribonacci sequence ($T_0=0, T_1=0, T_2=1$).
 - **Approach**: Constant extra space sliding window of 3 variables.
+
+### 10. Product of Array Except Self
+- **File**: [`Product_of_Array_Except_Self.py`](Product_of_Array_Except_Self.py)
+- **Problem**: Given an integer array `arr`, return an array `res` such that `res[i]` equals the product of all elements of `arr` except `arr[i]`.
+- **Approach**: Counts the number of zeros (`zeros`) and computes the product of all non-zero elements (`prod`). If `zeros == 0`, sets `res[i] = prod // arr[i]`; if `zeros == 1`, only `res[idx] = prod`; if `zeros > 1`, all elements remain `0`.
+
+### 11. Best Time to Buy and Sell Stock
+- **File**: [`Stock_buy_sell.py`](Stock_buy_sell.py)
+- **Problem**: Given an array `prices` where `prices[i]` is the stock price on day $i$, find the maximum profit achievable from a single buy and sell transaction.
+- **Approach**: Single-pass greedy scan tracking the lowest price seen so far (`minSoFar`) and updating `res = max(res, prices[i] - minSoFar)`.
+
+### 12. Two Sum (Pair Check)
+- **File**: [`Two_Sum.py`](Two_Sum.py)
+- **Problem**: Given an integer array `arr` and a `target`, determine whether any two distinct elements in `arr` sum up to `target`.
+- **Approach**: Iterates through `arr` using a `set` (`s`) to store seen elements, checking whether `target - num` already exists in `s` in $O(1)$ average lookup time.
 
 ---
 
