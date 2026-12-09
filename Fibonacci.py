@@ -1,3 +1,8 @@
+# Problem: N-th Fibonacci Number
+# Category: Space-Optimized Dynamic Programming
+# Time Complexity: O(n) | Space Complexity: O(1)
+# Approach: Iterative state transition with two rolling variables (prev1, prev2).
+
 def nthFibonacci(n):
     if n <= 1:
         return n

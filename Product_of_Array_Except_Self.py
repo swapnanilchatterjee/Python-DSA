@@ -1,3 +1,8 @@
+# Problem: Product of Array Except Self (LeetCode #238)
+# Category: Arrays / Product Counting
+# Time Complexity: O(n) | Space Complexity: O(1) aux
+# Approach: Count zeros and compute total non-zero product to fill result array.
+
 def productExceptSelf(arr):
     zeros=0
     idx=-1

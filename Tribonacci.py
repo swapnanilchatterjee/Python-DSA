@@ -1,3 +1,8 @@
+# Problem: Tribonacci Sequence
+# Category: Sequence Generation / Dynamic Programming
+# Time Complexity: O(n) | Space Complexity: O(1)
+# Approach: Sliding window of three variables (first, second, third) for T_n.
+
 def printTrib(n):
     if(n<1):
         return

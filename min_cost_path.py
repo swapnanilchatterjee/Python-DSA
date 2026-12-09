@@ -1,3 +1,8 @@
+# Problem: Minimum Cost Path in a Grid
+# Category: 2D Grid Dynamic Programming
+# Time Complexity: O(m * n) | Space Complexity: O(n)
+# Approach: Row-compressed 1D DP array with a rolling diagonal variable (prev).
+
 def minCost(cost):
     m = len(cost)
     n = len(cost[0])

@@ -1,3 +1,8 @@
+# Problem: Min Cost Climbing Stairs (LeetCode #746)
+# Category: 1D Dynamic Programming
+# Time Complexity: O(n) | Space Complexity: O(1)
+# Approach: Space-optimized DP tracking minimum cost using prev1 and prev2.
+
 def minCostClimbingStairs(cost):
     n = len(cost)
 

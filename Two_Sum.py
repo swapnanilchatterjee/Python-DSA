@@ -1,3 +1,8 @@
+# Problem: Two Sum - Pair Check (LeetCode #1)
+# Category: Arrays / Hashing
+# Time Complexity: O(n) | Space Complexity: O(n)
+# Approach: HashSet lookup for complement (target - num) in a single pass.
+
 def twoSum(arr,target):
     s=set()
     

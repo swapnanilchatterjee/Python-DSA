@@ -1,3 +1,8 @@
+# Problem: Count Possible Decodings / Decode Ways (LeetCode #91)
+# Category: 1D Dynamic Programming
+# Time Complexity: O(n) | Space Complexity: O(1)
+# Approach: Space-optimized DP checking valid 1-digit and 2-digit decodings.
+
 def countWays(digits):
     n=len(digits)
     

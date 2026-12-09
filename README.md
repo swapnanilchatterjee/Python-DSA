@@ -30,6 +30,8 @@ Each solution focuses on:
 | 10 | **Product of Array Except Self** | [`Product_of_Array_Except_Self.py`](Product_of_Array_Except_Self.py) | Arrays / Product Counting | $O(n)$ | $O(1)$ aux | [LeetCode #238](https://leetcode.com/problems/product-of-array-except-self/) - Zero-count & total product approach. |
 | 11 | **Best Time to Buy and Sell Stock** | [`Stock_buy_sell.py`](Stock_buy_sell.py) | Arrays / Greedy | $O(n)$ | $O(1)$ | [LeetCode #121](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) - Single-pass min-price tracking for max profit. |
 | 12 | **Two Sum (Pair Check)** | [`Two_Sum.py`](Two_Sum.py) | Arrays / Hashing | $O(n)$ | $O(n)$ | [LeetCode #1](https://leetcode.com/problems/two-sum/) / GFG - HashSet complement lookup (`target - num`). |
+| 13 | **Container With Most Water** | [`Container_with_most_water.py`](Container_with_most_water.py) | Arrays / Brute Force | $O(n^2)$ | $O(1)$ | [LeetCode #11](https://leetcode.com/problems/container-with-most-water/) - Pairwise max area `min(arr[i], arr[j]) * (j - i)`. |
+| 14 | **Maximum Subarray Sum** | [`Kadane_Algo_MaxSum.py`](Kadane_Algo_MaxSum.py) | Arrays / Subarray Sum | $O(n^2)$ | $O(1)$ | [LeetCode #53](https://leetcode.com/problems/maximum-subarray/) - Evaluates all subarray sums to find the maximum. |
 
 ---
 
@@ -94,6 +96,16 @@ Each solution focuses on:
 - **File**: [`Two_Sum.py`](Two_Sum.py)
 - **Problem**: Given an integer array `arr` and a `target`, determine whether any two distinct elements in `arr` sum up to `target`.
 - **Approach**: Iterates through `arr` using a `set` (`s`) to store seen elements, checking whether `target - num` already exists in `s` in $O(1)$ average lookup time.
+
+### 13. Container With Most Water
+- **File**: [`Container_with_most_water.py`](Container_with_most_water.py)
+- **Problem**: Given an integer array `arr` where each element represents the height of a vertical line, find two lines that together with the x-axis form a container holding the most water.
+- **Approach**: Checks all pairs `(i, j)` with `j > i`, computes `min(arr[i], arr[j]) * (j - i)`, and tracks the maximum area in `res`.
+
+### 14. Maximum Subarray Sum
+- **File**: [`Kadane_Algo_MaxSum.py`](Kadane_Algo_MaxSum.py)
+- **Problem**: Given an integer array `arr`, find the contiguous subarray with the largest sum and return its sum.
+- **Approach**: Iterates over all starting indices `i` and ending indices `j`, accumulating `currSum` and updating `res = max(res, currSum)`.
 
 ---
 

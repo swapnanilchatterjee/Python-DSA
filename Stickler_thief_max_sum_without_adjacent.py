@@ -1,3 +1,8 @@
+# Problem: Stickler Thief / House Robber (LeetCode #198)
+# Category: 1D Dynamic Programming
+# Time Complexity: O(n) | Space Complexity: O(1)
+# Approach: Space-optimized DP tracking max loot without adjacent elements.
+
 def countMax(arr):
     n=len(arr)
     

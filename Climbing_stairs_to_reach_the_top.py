@@ -1,3 +1,8 @@
+# Problem: Climbing Stairs (LeetCode #70)
+# Category: 1D Dynamic Programming
+# Time Complexity: O(n) | Space Complexity: O(1)
+# Approach: Space-optimized DP using two rolling variables (prev1, prev2).
+
 def countWays(n):
     prev1=1
     prev2=1
