@@ -32,6 +32,7 @@ Each solution focuses on:
 | 12 | **Two Sum (Pair Check)** | [`Two_Sum.py`](Two_Sum.py) | Arrays / Hashing | $O(n)$ | $O(n)$ | [LeetCode #1](https://leetcode.com/problems/two-sum/) / GFG - HashSet complement lookup (`target - num`). |
 | 13 | **Container With Most Water** | [`Container_with_most_water.py`](Container_with_most_water.py) | Arrays / Brute Force | $O(n^2)$ | $O(1)$ | [LeetCode #11](https://leetcode.com/problems/container-with-most-water/) - Pairwise max area `min(arr[i], arr[j]) * (j - i)`. |
 | 14 | **Maximum Subarray Sum** | [`Kadane_Algo_MaxSum.py`](Kadane_Algo_MaxSum.py) | Arrays / Subarray Sum | $O(n^2)$ | $O(1)$ | [LeetCode #53](https://leetcode.com/problems/maximum-subarray/) - Evaluates all subarray sums to find the maximum. |
+| 15 | **Trapping Rain Water** | [`Trapping_Rain_Water_Problem.py`](Trapping_Rain_Water_Problem.py) | Arrays / Two Pointers | $O(n)$ | $O(1)$ | [LeetCode #42](https://leetcode.com/problems/trapping-rain-water/) - Two-pointer scan tracking `lMax` and `rMax` boundaries. |
 
 ---
 
@@ -106,6 +107,11 @@ Each solution focuses on:
 - **File**: [`Kadane_Algo_MaxSum.py`](Kadane_Algo_MaxSum.py)
 - **Problem**: Given an integer array `arr`, find the contiguous subarray with the largest sum and return its sum.
 - **Approach**: Iterates over all starting indices `i` and ending indices `j`, accumulating `currSum` and updating `res = max(res, currSum)`.
+
+### 15. Trapping Rain Water
+- **File**: [`Trapping_Rain_Water_Problem.py`](Trapping_Rain_Water_Problem.py)
+- **Problem**: Given an array `arr` of non-negative integers representing elevation bars of width 1, compute how much water can be trapped after raining.
+- **Approach**: Uses two inward-moving pointers (`left` and `right`) while maintaining `lMax` and `rMax`, adding `max(0, bound - arr[idx])` at each step in $O(n)$ time and $O(1)$ space.
 
 ---
 
